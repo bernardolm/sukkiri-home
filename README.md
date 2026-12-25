@@ -41,6 +41,36 @@ Não aceitar decimais nesses campos. Duração é uma escala relativa, não hora
 
 O custo simbólico não substitui o custo financeiro. Valores monetários serão registrados em reais, com discriminação e premissas próprias.
 
+## Documentação do sistema
+
+### Visão e requisitos
+- [Visão do sistema e escopo](docs/system-overview.md)
+- [Requisitos e regras de negócio](docs/requirements.md)
+- [Casos de uso](docs/use-cases.md)
+
+### Arquitetura e projeto
+- [Arquitetura proposta](docs/architecture.md)
+- [Diagramas de arquitetura](docs/architecture/diagrams.md)
+- [Decisões de arquitetura (ADRs)](docs/adr/0001-documentation-and-architecture-status.md)
+
+### Modelagem
+- [Modelo de dados conceitual](docs/data-model.md)
+- [Modelo de domínio e catálogo de entidades](docs/modeling/domain-model.md)
+- [Modelo entidade-relacionamento (ER)](docs/modeling/entity-relationship.md)
+- [Dicionário de dados](docs/modeling/data-dictionary.md)
+
+### Processos e interfaces
+- [Fluxos de processos e diagramas de sequência](docs/processes/workflows.md)
+- [Contrato preliminar da API](docs/api.md)
+
+### Operação
+- [Implantação e operação](docs/deployment.md)
+- [Segurança e privacidade](docs/security.md)
+
+### Pesquisa e planejamento
+- [Benchmark de referências](docs/benchmark.md)
+- [Roadmap](docs/roadmap.md)
+
 ## Tecnologias consideradas
 
 - Python.
@@ -51,14 +81,6 @@ O custo simbólico não substitui o custo financeiro. Valores monetários serão
 
 As escolhas técnicas ainda precisam ser validadas. Este repositório contém documentação e planejamento, não a implementação da aplicação.
 
-## Documentação
-
-- [Requisitos e regras de negócio](docs/requirements.md)
-- [Benchmark de referências](docs/benchmark.md)
-- [Arquitetura proposta](docs/architecture.md)
-- [Modelo de dados conceitual](docs/data-model.md)
-- [Roadmap](docs/roadmap.md)
-
 ## Princípios
 
 - Interface simples e funcional.
@@ -67,7 +89,8 @@ As escolhas técnicas ainda precisam ser validadas. Este repositório contém do
 - Fotografias como apoio aos dados estruturados.
 - Separação entre classificações simbólicas e valores financeiros.
 - Evitar a complexidade de ferramentas empresariais.
+- Diferenciar decisões confirmadas, propostas e questões pendentes.
 
 ## Estado atual
 
-Fase de definição e documentação. Requisitos e referências estão sendo organizados antes da implementação.
+Fase de definição e documentação. A documentação descreve o sistema pretendido; diagramas, modelo ER e API são propostas de projeto, não evidência de implementação.
