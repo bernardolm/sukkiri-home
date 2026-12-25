@@ -6,7 +6,18 @@ A aplicação será desenvolvida em Python e executada por Docker Compose no ser
 
 Manutenção e inventário serão módulos distintos, conectados por entidades e relacionamentos compartilhados.
 
-## 2. Componentes
+Os diagramas detalhados estão em [Diagramas de arquitetura](architecture/diagrams.md). A arquitetura abaixo é uma proposta lógica, não uma descrição de implementação existente.
+
+## 2. Arquitetura em camadas
+
+1. **Apresentação:** interface web, páginas, formulários e componentes.
+2. **Aplicação:** serviços que orquestram operações e consultas.
+3. **Domínio:** entidades e regras de negócio, incluindo validações e dependências.
+4. **Infraestrutura:** persistência relacional e armazenamento de arquivos.
+
+A interface não deve concentrar regras de negócio. As validações precisam ser executadas na camada de aplicação e reforçadas no banco quando possível.
+
+## 3. Componentes
 
 ### Interface web
 
@@ -16,7 +27,7 @@ A escolha deverá ser confirmada com um protótipo técnico.
 
 ### Camada de aplicação
 
-Responsável pelas regras de negócio:
+Responsável pelas regras e operações:
 
 - Cadastro e atualização de tarefas.
 - Validação das escalas inteiras de 0 a 5.
@@ -24,8 +35,19 @@ Responsável pelas regras de negócio:
 - Relacionamento entre tarefas, locais e objetos.
 - Registro de histórico.
 - Controle de recorrências.
+- Operações de movimentação de itens.
+- Registro de custos e anexos.
 
-As regras não devem ficar restritas à interface; a validação deve existir também na camada de aplicação.
+### Domínio
+
+Módulos centrais:
+
+- Residência e locais.
+- Inventário e equipamentos.
+- Tarefas e dependências.
+- Custos.
+- Arquivos.
+- Histórico e recorrência.
 
 ### Persistência
 
@@ -39,20 +61,7 @@ Fotografias e documentos serão armazenados em volume persistente, separados dos
 
 Pesquisa visual, OCR e reconhecimento poderão ser avaliados futuramente. Immich é uma referência possível para fotografias, mas não há integração definida.
 
-## 3. Módulos lógicos
-
-- Residência.
-- Locais e recipientes.
-- Inventário.
-- Equipamentos.
-- Tarefas.
-- Dependências.
-- Custos.
-- Arquivos.
-- Histórico.
-- Planejamento.
-
-## 4. Relacionamentos
+## 4. Relacionamentos principais
 
 - Uma residência contém locais.
 - Um local pode conter outros locais e recipientes.
@@ -61,6 +70,8 @@ Pesquisa visual, OCR e reconhecimento poderão ser avaliados futuramente. Immich
 - Uma tarefa pode associar-se a vários locais e objetos.
 - Uma tarefa pode possuir fotografias, documentos, custos e registros de execução.
 - Uma tarefa pode depender de outras tarefas.
+
+O detalhamento das entidades, cardinalidades e tabelas associativas está em [Modelo de domínio](modeling/domain-model.md) e [Modelo ER](modeling/entity-relationship.md).
 
 ## 5. Dependências
 
@@ -72,6 +83,8 @@ A interface poderá começar com visualização em lista. Grafo ou cronograma po
 
 Docker Compose deverá gerenciar a aplicação e, se necessário, o serviço de banco de dados. Volumes persistentes serão usados para banco e arquivos. A configuração concreta será definida na implementação.
 
+Ver [Implantação e operação](deployment.md).
+
 ## 7. Segurança e operação
 
 - Não expor o serviço diretamente à internet sem decisão explícita de segurança.
@@ -80,6 +93,8 @@ Docker Compose deverá gerenciar a aplicação e, se necessário, o serviço de 
 - Documentar backup e restauração.
 - Evitar registrar segredos em logs.
 - Planejar atualizações sem perda de dados.
+
+Ver [Segurança e privacidade](security.md).
 
 ## 8. Decisões em aberto
 
@@ -91,3 +106,4 @@ Docker Compose deverá gerenciar a aplicação e, se necessário, o serviço de 
 - Necessidade de API externa.
 - Integração ou não com Immich.
 - Biblioteca e convenções do design system.
+- Exposição externa e proxy reverso.
